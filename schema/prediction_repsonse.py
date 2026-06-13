@@ -1,0 +1,1 @@
+from schema.predict_response import PredictionResponse

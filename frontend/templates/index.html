@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mushroom Safety Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main class="page-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Field guide inspired classifier</p>
+                <h1>Mushroom Safety Predictor</h1>
+                <p class="hero-text">
+                    Answer a few simple visual questions about a mushroom and get a quick edible or poisonous estimate.
+                    This tool is for learning and testing only, not for deciding what to eat.
+                </p>
+                <div class="hero-stats" aria-label="What this form checks">
+                    <span>Odor</span>
+                    <span>Bruising</span>
+                    <span>Colors</span>
+                    <span>Habitat</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid" aria-label="Mushroom classifier form">
+            <aside class="guide-panel">
+                <p class="eyebrow">Before you begin</p>
+                <h2>How to choose inputs</h2>
+                <p>
+                    Pick the closest option from each dropdown. If you are unsure, choose the option that best matches
+                    what you can clearly observe.
+                </p>
+                <ul class="guide-list">
+                    <li>Odor means the smell noticed from the mushroom, such as almond, foul, or none.</li>
+                    <li>Bruises means whether the mushroom changes color after being touched or pressed.</li>
+                    <li>Gill color is the color of the thin ribs under the cap.</li>
+                    <li>Spore print color is the powder color left by the mushroom spores.</li>
+                    <li>Cap color is the main color on the top of the mushroom.</li>
+                    <li>Habitat is where you found it, such as woods, grass, paths, or urban areas.</li>
+                </ul>
+                <p class="warning-note">
+                    Never eat wild mushrooms based only on an app prediction. Confirm with a qualified expert.
+                </p>
+            </aside>
+
+            <section class="form-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">Classifier inputs</p>
+                    <h2>Describe the mushroom</h2>
+                </div>
+
+                <form id="predictForm" class="predict-form">
+                    <div class="field-card">
+                        <div>
+                            <label for="odor">Odor</label>
+                            <p>What does the mushroom smell like? Smell is one of the strongest clues in this dataset.</p>
+                        </div>
+                        <select id="odor" name="odor">
+                            <option value="n">None or no clear smell</option>
+                            <option value="a">Almond</option>
+                            <option value="l">Anise or licorice-like</option>
+                            <option value="c">Creosote or chemical</option>
+                            <option value="y">Fishy</option>
+                            <option value="f">Foul</option>
+                            <option value="m">Musty</option>
+                            <option value="p">Pungent</option>
+                            <option value="s">Spicy</option>
+                        </select>
+                    </div>
+
+                    <div class="field-card">
+                        <div>
+                            <label for="bruises">Bruising</label>
+                            <p>After gentle handling, does the surface show visible bruising or color change?</p>
+                        </div>
+                        <select id="bruises" name="bruises">
+                            <option value="t">Yes, it bruises</option>
+                            <option value="f">No visible bruising</option>
+                        </select>
+                    </div>
+
+                    <div class="field-card">
+                        <div>
+                            <label for="gill_color">Gill color</label>
+                            <p>Look under the cap and choose the closest color of the gills or ribs.</p>
+                        </div>
+                        <select id="gill_color" name="gill_color">
+                            <option value="w">White</option>
+                            <option value="k">Black</option>
+                            <option value="n">Brown</option>
+                            <option value="b">Buff or pale tan</option>
+                            <option value="h">Chocolate</option>
+                            <option value="g">Gray</option>
+                            <option value="r">Green</option>
+                            <option value="o">Orange</option>
+                            <option value="p">Pink</option>
+                            <option value="u">Purple</option>
+                            <option value="e">Red</option>
+                            <option value="y">Yellow</option>
+                        </select>
+                    </div>
+
+                    <div class="field-card">
+                        <div>
+                            <label for="spore_print_color">Spore print color</label>
+                            <p>This is the powder color left after placing the cap gill-side down on paper.</p>
+                        </div>
+                        <select id="spore_print_color" name="spore_print_color">
+                            <option value="n">Brown</option>
+                            <option value="k">Black</option>
+                            <option value="b">Buff or pale tan</option>
+                            <option value="h">Chocolate</option>
+                            <option value="r">Green</option>
+                            <option value="o">Orange</option>
+                            <option value="u">Purple</option>
+                            <option value="w">White</option>
+                            <option value="y">Yellow</option>
+                        </select>
+                    </div>
+
+                    <div class="field-card">
+                        <div>
+                            <label for="cap_color">Cap color</label>
+                            <p>Choose the main visible color on the top surface of the mushroom cap.</p>
+                        </div>
+                        <select id="cap_color" name="cap_color">
+                            <option value="n">Brown</option>
+                            <option value="b">Buff or pale tan</option>
+                            <option value="c">Cinnamon</option>
+                            <option value="g">Gray</option>
+                            <option value="r">Green</option>
+                            <option value="p">Pink</option>
+                            <option value="u">Purple</option>
+                            <option value="e">Red</option>
+                            <option value="w">White</option>
+                            <option value="y">Yellow</option>
+                        </select>
+                    </div>
+
+                    <div class="field-card">
+                        <div>
+                            <label for="habitat">Habitat</label>
+                            <p>Where was it found? Choose the environment that best matches the location.</p>
+                        </div>
+                        <select id="habitat" name="habitat">
+                            <option value="g">Grasses or lawn</option>
+                            <option value="l">Leaves or leaf litter</option>
+                            <option value="m">Meadows</option>
+                            <option value="p">Paths or trails</option>
+                            <option value="u">Urban area</option>
+                            <option value="w">Waste area</option>
+                            <option value="d">Woods</option>
+                        </select>
+                    </div>
+
+                    <button class="submit-button" type="submit">
+                        Predict mushroom safety
+                    </button>
+                </form>
+            </section>
+
+            <section id="result" class="result-panel result-empty" aria-live="polite">
+                <p class="eyebrow">Prediction output</p>
+                <h2>Result will appear here</h2>
+                <p>Submit the form to see the predicted class and confidence score in a clear summary.</p>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("predictForm");
+        const resultPanel = document.getElementById("result");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            resultPanel.className = "result-panel result-loading";
+            resultPanel.innerHTML = `
+                <p class="eyebrow">Checking sample</p>
+                <h2>Analyzing mushroom traits...</h2>
+                <p>Please wait while the classifier reviews your selected features.</p>
+            `;
+
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+
+            try {
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    throw new Error("Prediction failed");
+                }
+
+                const result = await response.json();
+                const isPoisonous = result.prediction === "Poisonous";
+
+                resultPanel.className = `result-panel ${isPoisonous ? "result-danger" : "result-safe"}`;
+                resultPanel.innerHTML = `
+                    <p class="eyebrow">Prediction output</p>
+                    <div class="result-badge">${isPoisonous ? "Use extreme caution" : "Lower risk estimate"}</div>
+                    <h2>${result.prediction}</h2>
+                    <div class="confidence-wrap">
+                        <span>Confidence</span>
+                        <strong>${result.confidence}%</strong>
+                    </div>
+                    <div class="confidence-bar" aria-hidden="true">
+                        <span style="width: ${Math.min(result.confidence, 100)}%"></span>
+                    </div>
+                    <p>
+                        ${isPoisonous
+                            ? "The selected traits match a risky profile. Do not handle or consume it."
+                            : "The selected traits look less risky in this classifier, but expert verification is still essential."}
+                    </p>
+                `;
+            } catch (error) {
+                resultPanel.className = "result-panel result-error";
+                resultPanel.innerHTML = `
+                    <p class="eyebrow">Prediction output</p>
+                    <h2>Could not calculate prediction</h2>
+                    <p>Please check the selected fields and try again.</p>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>
